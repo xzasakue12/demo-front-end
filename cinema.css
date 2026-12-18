@@ -1,0 +1,19 @@
+html{scroll-padding-top:78px}
+body{width:100%;background:#080808;color:#f5f5f5}
+header{position:sticky;top:0;z-index:5;height:74px;padding:0 4%;background:#080808ed;font-size:14px}
+.brand{letter-spacing:.22em;font-size:16px}
+.brand i{display:none}
+nav{gap:32px}
+nav a:before{content:"";display:inline-block;width:5px;height:5px;border-radius:100%;margin:0 6px 3px 0}
+nav a.active:before{background:white}
+.black,#count{background:white;color:black}
+header .black{padding:8px 15px}
+header .buy{margin-left:auto}
+header nav{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+header [data-action=cart]{color:white;background:none;padding:6px;gap:5px}
+#shop,footer{background:#f4f4f2;color:#171717;padding:6%}
+footer{padding-block:24px}
+dialog{color:#151515}
+dialog .black{color:white;background:#111}
+img[src="pulse.webp"]:is(.detail,.photo img){background:#252525;object-fit:contain;padding:16px}
+@media(max-width:850px){header{height:62px;gap:6px}.brand{font-size:13px}#shop{padding-block:42px}}

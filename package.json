@@ -1,0 +1,1 @@
+{"name":"waveform","private":true,"scripts":{"build":"esbuild parts.js --bundle --minify --outfile=model.js","test":"node --test timeline.test.mjs"},"dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.25.10"},"type":"module"}

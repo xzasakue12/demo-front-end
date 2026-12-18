@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%229%22/%3E%3Cpath stroke=%22white%22 stroke-width=%223%22 d=%22M8 16v8m6-13v18m6-23v28m6-23v18m6-13v8%22/%3E%3C/svg%3E">
+<title>WAVEFORM — ร้านหูฟัง</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="shop.js"></script>
+<link rel="stylesheet" href="cinema.css"><script defer src="cinema.js"></script><link rel="stylesheet" href="parts.css"><script defer src="model.js"></script></head>
+<body>
+<header><a href="#" class="brand"><i>▮❚▮</i> WAVEFORM</a><nav><a href="#overview">Overview</a><a href="#design">Design</a><a href="#inside">Sound</a><a href="#specs">Specs</a><a href="#shop">Shop</a></nav><button class="buy black" data-action="add" data-id="1">ซื้อเลย ↗</button>
+<button aria-label="ตะกร้า" class="black" data-action="cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg> <b id="count" aria-live="polite">0</b></button></header>
+<main>
+<section class="stage" id="overview" aria-label="Pulse One">
+  <div id="design" class="mark"></div>
+  <div id="inside" class="mark"></div>
+  <div id="specs" class="mark"></div>
+  <div class="scene">
+    <h1><span>FEEL</span> <span>THE</span> <span>WAVE</span></h1>
+    <img class="poster" src="pulse.webp" alt="หูฟัง Pulse One สีดำกราไฟต์">
+    <canvas class="waves" aria-hidden="true"></canvas>
+    <canvas class="model" tabindex="0" aria-label="โมเดล Pulse One ลากหรือกดลูกศรซ้ายขวาเพื่อหมุน เลื่อนลงเพื่อแยกและประกอบกลับ"></canvas>
+    <div class="explorer">
+      <div class="labels" role="group" aria-label="เลือกชิ้นส่วน">
+        <button>เบาะรองหู</button><button>ตะแกรง</button><button>ไดรเวอร์</button><button>วงแหวน</button><button>ฝาครอบ</button>
+      </div>
+      <output></output>
+    </div>
+    <div class="story">
+      <h2>Inside the<br>sound.</h2>
+      <div class="facts"><span><b>40</b> mm<small>ขนาดไดรเวอร์</small></span><span><b>35</b> hr<small>เวลาฟังต่อเนื่อง</small></span></div>
+    </div>
+    <div class="replay"><small>03　/　REASSEMBLED</small><button type="button">↺　ดูอีกครั้ง</button></div>
+    <div class="specsheet">
+      <h2>Pulse One</h2>
+      <p>Wireless Over-Ear Headphones</p>
+      <strong>฿3,490</strong>
+      <dl><div><dt>การเชื่อมต่อ</dt><dd>Bluetooth 5.3</dd></div><div><dt>ฟังต่อเนื่อง</dt><dd>35 ชั่วโมง</dd></div><div><dt>ไดรเวอร์</dt><dd>40 มม.</dd></div><div><dt>สี</dt><dd>Graphite Black</dd></div></dl>
+      <button class="black" data-action="add" data-id="1">เพิ่มลงตะกร้า　＋</button>
+    </div>
+    <div class="caption">
+      <div class="identity"><b>Pulse One</b><span>Wireless Over-Ear</span></div>
+      <div class="transport">
+        <a href="#design">↓　Scroll to explore</a>
+        <label><span id="phase">Overview</span><input type="range" min="0" max="1000" value="0" aria-label="ดูหูฟัง แยกชิ้น ขยายไดรเวอร์ และประกอบกลับ"></label>
+      </div>
+      <div class="controls"><button id="play" aria-label="เล่นลำดับการแยกและประกอบหูฟัง">▷　Play</button><button id="motion" aria-pressed="true">Motion on</button><button id="sound" aria-pressed="false">ıllı　Sound off</button></div>
+    </div>
+  </div>
+</section>
+<section id="shop">
+<div class="row"><div><small>THE COLLECTION</small><h2>เลือกหูฟังของคุณ</h2></div>
+<select id="sort" aria-label="เรียงสินค้า"><option value="0">แนะนำ</option><option value="1">ราคาต่ำไปสูง</option><option value="-1">ราคาสูงไปต่ำ</option></select></div>
+<div id="filters"></div><div id="products"></div>
+</section>
+</main>
+<footer>WAVEFORM　/　ร้านค้าตัวอย่าง สินค้าและราคาเป็นข้อมูลจำลอง ไม่มีการเรียกเก็บเงิน <button data-action="guide">วิธีเลือกหูฟัง ↗</button></footer>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="ปิด">×</button></form><div id="panel"></div></dialog>
+</body></html>

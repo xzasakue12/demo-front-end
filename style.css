@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,1280px);color:#161715;background:#faf9f5;font:16px/1.55 Arial,Tahoma,sans-serif}
+button,select,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+button,select{min-height:44px;border-radius:28px;padding:9px 16px}
+button:hover,a:hover{opacity:.72}
+:focus-visible{outline:3px solid #3556eb;outline-offset:4px}
+header,.row,footer,.black,.brand,nav,#filters{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:88px}
+.brand{font-weight:950;letter-spacing:-1px;font-size:22px;gap:6px}
+i{font-size:16px;letter-spacing:-3px;transform:skew(-12deg);margin-right:5px}
+.black,#filters [aria-pressed=true]{background:#181916;color:white}
+.black{display:inline-flex;font-weight:600;justify-content:center;padding:12px 22px}
+#count{color:#171815;background:#ffda30;border-radius:30px;min-width:25px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:#ffda30}
+.hero img{position:absolute;right:0;top:0;height:100%;width:61%;object-fit:cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 22%)}
+.copy{padding:5% 6%}
+small{font:bold 12px monospace;letter-spacing:1.4px}
+h1{font-size:clamp(64px,8vw,116px);letter-spacing:-.078em;line-height:.9;margin:28px 0}
+.copy p{margin:24px 0}.copy button{margin-right:10px}
+#shop{padding:60px 0}
+h2{font-size:clamp(24px,3vw,38px);margin:4px 0;letter-spacing:-.04em}
+#filters{justify-content:flex-start;flex-wrap:wrap;margin:16px 0 26px;gap:6px}
+#filters button,select,.qty button{border:1px solid #cccac3}
+#products{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 22px}
+article{min-width:0}
+.photo{padding:0;display:block;width:100%;aspect-ratio:1.36;overflow:hidden;border-radius:18px;margin-bottom:16px}
+.photo img,.detail{width:100%;height:100%;object-fit:cover;display:block}
+.photo:hover{opacity:1}
+.photo img{transition:transform .35s}
+.photo:hover img{transform:scale(1.045)}
+h3{margin:0;font-size:23px;letter-spacing:-.04em}
+.muted,footer{color:#5d6059;font-size:14px}
+.add{width:46px;height:46px;border-radius:50%;background:#ecebe5;font-size:26px;padding:0}
+.add:hover{opacity:1;background:#ffda30}
+footer{border-top:1px solid #ccc;padding:25px 0;flex-wrap:wrap}
+dialog{border:none;padding:30px;border-radius:22px;width:min(94%,490px);color:inherit;background:#fffefb}
+dialog::backdrop{background:#13161099}
+form{display:flex;justify-content:flex-end}
+form button{font-size:24px;padding:0 12px}
+.detail{height:220px;border-radius:14px}
+#panel .black{width:100%;margin-top:18px}
+.item{padding:14px 0;border-bottom:1px solid #ddd;flex-wrap:wrap}
+.qty button{padding:4px 14px}
+@media(max-width:850px){nav{display:none}#products{grid-template-columns:repeat(2,1fr)}.copy p{max-width:44%}.hero img{object-position:50%}}
+@media(max-width:650px){
+header{height:72px}.brand{font-size:16px}header .black{font-size:13px;padding:9px 12px;gap:7px}
+.hero{display:flex;flex-direction:column}.hero img{position:static;width:100%;height:58vw;mask-image:linear-gradient(transparent,#000 20%);object-position:50% 54%}
+.copy{padding:26px 22px 0}.copy p{max-width:none;font-size:14px;margin:16px 0}.copy button{padding:10px 14px}h1{font-size:17vw;margin:16px 0}
+#shop{padding:36px 0}#shop>.row{align-items:start;flex-wrap:wrap}select,#filters button{font-size:14px;padding:7px 12px}
+#products{grid-template-columns:1fr}dialog{padding:18px}}
+@media(prefers-reduced-motion:reduce){.photo img{transition:none}}
