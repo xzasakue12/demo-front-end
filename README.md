@@ -55,25 +55,9 @@ demo-front-end/
 └── .github/workflows/      # deploy.yml: test → build → GitHub Pages
 ```
 
-## Getting started
-
-Requires Node.js 22 or newer.
-
-```bash
-npm ci          # install three.js and esbuild
-npm test        # run the timeline tests
-npm start       # build dist/ and preview at http://localhost:4173/
-```
-
-Other scripts: `npm run build` (build only) and `npm run preview` (serve an existing `dist/`; set `PORT` to change the port).
-
-## Deployment
-
-Every push to `main` runs `.github/workflows/deploy.yml`: install, test, build, then publish `dist/` to GitHub Pages.
-
 ## ภาษาไทย (สรุป)
 
-เว็บร้านหูฟังจำลอง โมเดล 3 มิติ (three.js) แยกชิ้นและประกอบกลับตามการเลื่อนหน้า มีตัวกรอง เรียงราคา และตะกร้าที่จำไว้ในเครื่อง **ไม่มีการชำระเงินจริง** สินค้าและราคาเป็นข้อมูลตัวอย่าง รันในเครื่องด้วย `npm ci` แล้ว `npm start` จากนั้นเปิด http://localhost:4173/
+เว็บร้านหูฟังจำลอง โมเดล 3 มิติ (three.js) แยกชิ้นและประกอบกลับตามการเลื่อนหน้า มีตัวกรอง เรียงราคา และตะกร้าที่จำไว้ในเครื่อง **ไม่มีการชำระเงินจริง** สินค้าและราคาเป็นข้อมูลตัวอย่าง
 
 ## Credits
 
