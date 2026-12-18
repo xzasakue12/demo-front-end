@@ -15,5 +15,5 @@ header [data-action=cart]{color:white;background:none;padding:6px;gap:5px}
 footer{padding-block:24px}
 dialog{color:#151515}
 dialog .black{color:white;background:#111}
-img[src="pulse.webp"]:is(.detail,.photo img){background:#252525;object-fit:contain;padding:16px}
+img[src="images/pulse.webp"]:is(.detail,.photo img){background:#252525;object-fit:contain;padding:16px}
 @media(max-width:850px){header{height:62px;gap:6px}.brand{font-size:13px}#shop{padding-block:42px}}

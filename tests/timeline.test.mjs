@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {timeline} from './timeline.js'
+import {timeline} from '../src/three/timeline.js'
 
 const pose = ({intro,detail,spec,annotations,...geometry})=>geometry
 for(const [w,h] of [[375,692],[768,950],[1265,646],[1905,852],[842,328]]){

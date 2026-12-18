@@ -1,1 +1,24 @@
-{"name":"waveform","private":true,"scripts":{"build":"esbuild parts.js --bundle --minify --outfile=model.js","test":"node --test timeline.test.mjs"},"dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.25.10"},"type":"module"}
+{
+  "name": "waveform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WAVEFORM: mock headphone store with a scroll-driven three.js 3D model. Demo only, no real payment.",
+  "homepage": "https://xzasakue12.github.io/demo-front-end/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xzasakue12/demo-front-end.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs",
+    "start": "npm run build && npm run preview",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

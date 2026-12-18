@@ -26,7 +26,7 @@ function render(){
   const order=Number($('#sort').value)
   $('#products').innerHTML=catalog.filter(p=>filter==='ทั้งหมด'||p.type===filter)
     .sort((a,b)=>order*(a.price-b.price)).map(p=>`
-    <article><button class="photo" data-action="view" data-id="${p.id}" aria-label="ดู ${p.name}"><img src="${p.id===1?'pulse.webp':p.id+'.jpg'}" alt="${p.name}"></button>
+    <article><button class="photo" data-action="view" data-id="${p.id}" aria-label="ดู ${p.name}"><img src="${p.id===1?'images/pulse.webp':'images/'+p.id+'.jpg'}" alt="${p.name}"></button>
     <div class="row"><div><span class="muted">${p.type}</span><h3>${p.name}</h3><strong>${money(p.price)}</strong></div>
     <button class="add" data-action="add" data-id="${p.id}" aria-label="เพิ่ม ${p.name} ลงตะกร้า">+</button></div></article>`).join('')
 }
@@ -60,7 +60,7 @@ document.addEventListener('click',event=>{
       render()
       break
     case 'view':
-      show(p.name,`<img class="detail" src="${p.id===1?'pulse.webp':id+'.jpg'}" alt="${p.name}"><p>${p.type} · ${p.description}</p><button class="black" data-action="add" data-id="${id}">เพิ่มลงตะกร้า　${money(p.price)}</button>`)
+      show(p.name,`<img class="detail" src="${p.id===1?'images/pulse.webp':'images/'+id+'.jpg'}" alt="${p.name}"><p>${p.type} · ${p.description}</p><button class="black" data-action="add" data-id="${id}">เพิ่มลงตะกร้า　${money(p.price)}</button>`)
       break
     case 'guide':show('เลือกแบบไหนดี?','<p><b>ไร้สาย</b> เคลื่อนไหวสะดวก เหมาะกับการทำงาน</p><p><b>มีสาย</b> ต่อกับอุปกรณ์ที่มีช่องหูฟังได้โดยไม่ต้องชาร์จ</p><p><b>อินเอียร์</b> น้ำหนักเบา พกง่ายสำหรับเดินทาง</p><button class="black" data-action="browse">ดูสินค้า</button>');break
     case 'browse':dialog.close();$('#shop').scrollIntoView();break

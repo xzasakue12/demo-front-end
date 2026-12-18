@@ -4,9 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%229%22/%3E%3Cpath stroke=%22white%22 stroke-width=%223%22 d=%22M8 16v8m6-13v18m6-23v28m6-23v18m6-13v8%22/%3E%3C/svg%3E">
 <title>WAVEFORM — ร้านหูฟัง</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="shop.js"></script>
-<link rel="stylesheet" href="cinema.css"><script defer src="cinema.js"></script><link rel="stylesheet" href="parts.css"><script defer src="model.js"></script></head>
+<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/cinema.css">
+<link rel="stylesheet" href="styles/parts.css">
+<script defer src="scripts/shop.js"></script>
+<script defer src="scripts/cinema.js"></script>
+<script defer src="scripts/model.js"></script>
+</head>
 <body>
 <header><a href="#" class="brand"><i>▮❚▮</i> WAVEFORM</a><nav><a href="#overview">Overview</a><a href="#design">Design</a><a href="#inside">Sound</a><a href="#specs">Specs</a><a href="#shop">Shop</a></nav><button class="buy black" data-action="add" data-id="1">ซื้อเลย ↗</button>
 <button aria-label="ตะกร้า" class="black" data-action="cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg> <b id="count" aria-live="polite">0</b></button></header>
@@ -17,7 +21,7 @@
   <div id="specs" class="mark"></div>
   <div class="scene">
     <h1><span>FEEL</span> <span>THE</span> <span>WAVE</span></h1>
-    <img class="poster" src="pulse.webp" alt="หูฟัง Pulse One สีดำกราไฟต์">
+    <img class="poster" src="images/pulse.webp" alt="หูฟัง Pulse One สีดำกราไฟต์">
     <canvas class="waves" aria-hidden="true"></canvas>
     <canvas class="model" tabindex="0" aria-label="โมเดล Pulse One ลากหรือกดลูกศรซ้ายขวาเพื่อหมุน เลื่อนลงเพื่อแยกและประกอบกลับ"></canvas>
     <div class="explorer">
