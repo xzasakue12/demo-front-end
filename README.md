@@ -1,34 +1,34 @@
-# WAVEFORM — Interactive 3D Headphone Store
+# WAVEFORM — Interactive 3D Headphone Studio
 
 [![Deploy](https://github.com/xzasakue12/demo-front-end/actions/workflows/deploy.yml/badge.svg)](https://github.com/xzasakue12/demo-front-end/actions/workflows/deploy.yml)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-111111?logo=githubpages&logoColor=white)](https://xzasakue12.github.io/demo-front-end/?motion=on)
 ![three.js](https://img.shields.io/badge/three.js-0.180-000000?logo=threedotjs&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
 
-A front-end showcase: a product landing page where a procedural 3D headphone model comes apart layer by layer as you scroll, zooms into the driver and reassembles, followed by a small mock shop.
+A cinematic front-end showcase: an obsidian-luxury product landing page where a procedural 3D headphone model emerges from darkness, separates layer by layer as you scroll, zooms into the 40 mm titanium driver with living acoustic waves, and reassembles into a live 4-finish 3D color configurator followed by an editorial mock collection.
 
 > **Demo only.** Products and prices are samples. There is no real ordering or payment.
 
 **[Open the live demo →](https://xzasakue12.github.io/demo-front-end/?motion=on)**
 
-| Hero | Exploded view | Shop |
-| --- | --- | --- |
-| ![Hero with the 3D model](docs/screenshots/hero.jpg) | ![Ear cup separated into labelled layers](docs/screenshots/exploded-view.jpg) | ![Mock shop with filters and cart](docs/screenshots/shop.jpg) |
+| Hero | Exploded view | 3D Configurator | Collection |
+| --- | --- | --- | --- |
+| ![Hero with the 3D model](docs/screenshots/hero.jpg) | ![Ear cup separated into numbered layers](docs/screenshots/exploded-view.jpg) | ![Live 3D finish configurator](docs/screenshots/configurator.jpg) | ![Obsidian mock collection with filters and slide-over bag](docs/screenshots/shop.jpg) |
 
 ## Features
 
-- **Scroll-driven 3D:** scroll to explode the ear cup, zoom into the 40 mm driver, then reassemble. Scrolling up rewinds.
-- **Controls:** Play / Pause, drag or arrow keys to rotate, and tap a part name to read about it.
-- **Accessible motion:** when the system asks for reduced motion, the page starts with Motion off and a step slider. Add `?motion=on` to the URL to force motion on.
-- **Fallback:** a still image replaces the 3D scene when WebGL 2 is not available.
-- **Mock shop:** filter by type, sort by price, product dialog, and a cart (1–99 per item) saved in `localStorage`.
-- **Tested and deployed by CI:** the scroll timeline is unit-tested on 5 screen sizes; GitHub Actions tests, builds and publishes to GitHub Pages.
+- **Scroll-driven 3D storytelling:** scroll to emerge Pulse One from darkness, explode the ear cup into 5 numbered layers (`01–05`), zoom into the 40 mm driver with continuous animated sound waves and spec counters, then reassemble. Scrolling up rewinds smoothly.
+- **Live 3D finish configurator:** switch Pulse One in real time across 4 anodized finishes (**Graphite Black**, **Titanium Silver**, **Champagne Gold**, **Midnight Cobalt**) with smooth material & shader transitions synced directly to the cart.
+- **Pointer-driven lighting & micro-interactions:** subtle hover tilt on the 3D headphones, cursor-following studio spotlight and brushed-metal reflections, plus magnetic CTA buttons (all respecting reduced motion).
+- **Controls & accessibility:** Play / Pause guided tour, drag or arrow keys to rotate, tap any part label to inspect details, reduced-motion step slider (`?motion=on` override), and a WebGL 2 still-image fallback.
+- **Obsidian collection & slide-over bag:** cohesive dark showroom with type filters, price sorting, product detail drawer, and a slide-over demo bag (`1–99` per item, preserving the selected Pulse One finish) saved in `localStorage`.
+- **Tested and deployed by CI:** the scroll timeline is unit-tested across 5 screen sizes; GitHub Actions tests, builds, and publishes to GitHub Pages.
 
 ## Tech stack
 
 | Area | Tools |
 | --- | --- |
-| 3D | three.js (WebGL 2), procedural geometry |
+| 3D | three.js (WebGL 2), procedural geometry, custom brushed-metal GLSL shader |
 | UI | HTML, CSS, vanilla JavaScript (ES modules) |
 | Build | esbuild (bundles the 3D scene) |
 | Tests | Node.js built-in test runner |
@@ -39,12 +39,12 @@ A front-end showcase: a product landing page where a procedural 3D headphone mod
 ```text
 demo-front-end/
 ├── src/
-│   ├── index.html          # Page shell, story sections and shop markup
+│   ├── index.html          # Page shell, story sections, 3D configurator and collection markup
 │   ├── styles/             # style.css · parts.css · cinema.css
-│   ├── scripts/            # shop.js (catalog, cart) · cinema.js (optional ambience)
+│   ├── scripts/            # shop.js (catalog, finish-aware slide-over bag) · cinema.js (ambience, magnetic CTAs)
 │   └── three/              # 3D scene, bundled into scripts/model.js
-│       ├── parts.js        # Renderer, scroll/drag input, part labels (entry point)
-│       ├── headphones.js   # Procedural headphone model
+│       ├── parts.js        # Renderer, scroll/pointer/drag input, living waves, part labels, configurator
+│       ├── headphones.js   # Procedural headphone model, cursor-reactive metal shader, 4 live finishes
 │       └── timeline.js     # Pure function: scroll progress → pose
 ├── public/                 # Copied as-is: product images, three.js licence
 ├── tests/                  # timeline.test.mjs
@@ -57,7 +57,7 @@ demo-front-end/
 
 ## ภาษาไทย (สรุป)
 
-เว็บร้านหูฟังจำลอง โมเดล 3 มิติ (three.js) แยกชิ้นและประกอบกลับตามการเลื่อนหน้า มีตัวกรอง เรียงราคา และตะกร้าที่จำไว้ในเครื่อง **ไม่มีการชำระเงินจริง** สินค้าและราคาเป็นข้อมูลตัวอย่าง
+เว็บร้านหูฟังจำลองสไตล์มืดหรู (Obsidian Luxury) พร้อมโมเดล 3 มิติจาก `three.js` ที่ค่อยๆ โผล่จากความมืด แยกชิ้นส่วนพร้อมเลขกำกับ `01–05` ซูมเข้าไดรเวอร์คู่คลื่นเสียงที่เคลื่อนไหวต่อเนื่อง และประกอบกลับเข้าสู่หน้าปรับแต่งสี 3 มิติสด 4 สี (**Graphite Black**, **Titanium Silver**, **Champagne Gold**, **Midnight Cobalt**) รองรับการเอียงและสะท้อนแสงตามเมาส์ ปุ่มแม่เหล็ก คอลเลกชันโทนดำ และตะกร้าสไลด์ที่จำสีและรายการไว้ในเครื่อง **ไม่มีการชำระเงินหรือจัดส่งจริง** สินค้าและราคาเป็นข้อมูลตัวอย่าง
 
 ## Credits
 
