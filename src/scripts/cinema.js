@@ -15,6 +15,20 @@ sound.onclick=async()=>{
   }else if(audio.state==='running')await audio.suspend()
   else await audio.resume()
   const on=audio.state==='running'
-  sound.textContent=on?'ıllı  Sound on':'ıllı  Sound off'
+  sound.textContent=on?'ıllı　Sound on':'ıllı　Sound off'
   sound.setAttribute('aria-pressed',String(on))
 }
+
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+document.querySelectorAll('[data-magnetic]').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'||reducedMotion.matches||document.documentElement.classList.contains('still'))return
+    const rect=el.getBoundingClientRect()
+    const dx=((e.clientX-rect.left)/rect.width-.5)*14
+    const dy=((e.clientY-rect.top)/rect.height-.5)*10
+    el.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`
+  })
+  el.addEventListener('pointerleave',()=>{
+    el.style.transform=''
+  })
+})

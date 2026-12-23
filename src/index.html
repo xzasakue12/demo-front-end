@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%229%22/%3E%3Cpath stroke=%22white%22 stroke-width=%223%22 d=%22M8 16v8m6-13v18m6-23v28m6-23v18m6-13v8%22/%3E%3C/svg%3E">
-<title>WAVEFORM — ร้านหูฟัง</title>
+<title>WAVEFORM — Pulse One Studio</title>
 <link rel="stylesheet" href="styles/style.css">
 <link rel="stylesheet" href="styles/cinema.css">
 <link rel="stylesheet" href="styles/parts.css">
@@ -12,35 +12,59 @@
 <script defer src="scripts/model.js"></script>
 </head>
 <body>
-<header><a href="#" class="brand"><i>▮❚▮</i> WAVEFORM</a><nav><a href="#overview">Overview</a><a href="#design">Design</a><a href="#inside">Sound</a><a href="#specs">Specs</a><a href="#shop">Shop</a></nav><button class="buy black" data-action="add" data-id="1">ซื้อเลย ↗</button>
-<button aria-label="ตะกร้า" class="black" data-action="cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg> <b id="count" aria-live="polite">0</b></button></header>
+<header>
+  <a href="#" class="brand"><i>▮❚▮</i> WAVEFORM</a>
+  <nav><a href="#overview">Overview</a><a href="#design">Design</a><a href="#inside">Sound</a><a href="#specs">Configure</a><a href="#shop">Collection</a></nav>
+  <button class="buy black" data-action="add" data-id="1" data-magnetic>ซื้อเลย ↗</button>
+  <button aria-label="ตะกร้า" class="cart-btn" data-action="cart" data-magnetic><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg> <b id="count" aria-live="polite">0</b></button>
+</header>
 <main>
 <section class="stage" id="overview" aria-label="Pulse One">
   <div id="design" class="mark"></div>
   <div id="inside" class="mark"></div>
   <div id="specs" class="mark"></div>
   <div class="scene">
+    <div class="spotlight" aria-hidden="true"></div>
     <h1><span>FEEL</span> <span>THE</span> <span>WAVE</span></h1>
     <img class="poster" src="images/pulse.webp" alt="หูฟัง Pulse One สีดำกราไฟต์">
     <canvas class="waves" aria-hidden="true"></canvas>
     <canvas class="model" tabindex="0" aria-label="โมเดล Pulse One ลากหรือกดลูกศรซ้ายขวาเพื่อหมุน เลื่อนลงเพื่อแยกและประกอบกลับ"></canvas>
     <div class="explorer">
       <div class="labels" role="group" aria-label="เลือกชิ้นส่วน">
-        <button>เบาะรองหู</button><button>ตะแกรง</button><button>ไดรเวอร์</button><button>วงแหวน</button><button>ฝาครอบ</button>
+        <button><em>01</em> เบาะรองหู</button><button><em>02</em> ตะแกรง</button><button><em>03</em> ไดรเวอร์</button><button><em>04</em> วงแหวน</button><button><em>05</em> ฝาครอบ</button>
       </div>
       <output></output>
     </div>
     <div class="story">
+      <small class="eyebrow">ACOUSTIC ARCHITECTURE</small>
       <h2>Inside the<br>sound.</h2>
-      <div class="facts"><span><b>40</b> mm<small>ขนาดไดรเวอร์</small></span><span><b>35</b> hr<small>เวลาฟังต่อเนื่อง</small></span></div>
+      <div class="facts">
+        <span><b data-count="40">40</b> mm<small>ไดรเวอร์ไทเทเนียม</small></span>
+        <span><b data-count="35">35</b> hr<small>ฟังต่อเนื่อง</small></span>
+        <span><b data-count="40">40</b> kHz<small>ช่วงความถี่สูงสุด</small></span>
+      </div>
     </div>
-    <div class="replay"><small>03　/　REASSEMBLED</small><button type="button">↺　ดูอีกครั้ง</button></div>
+    <div class="replay"><small>08　/　CONFIGURATOR</small><button type="button" data-magnetic>↺　ดูลำดับอีกครั้ง</button></div>
     <div class="specsheet">
+      <small class="eyebrow">FLAGSHIP OVER-EAR</small>
       <h2>Pulse One</h2>
-      <p>Wireless Over-Ear Headphones</p>
+      <p>Precision Anodized Wireless Headphones</p>
       <strong>฿3,490</strong>
-      <dl><div><dt>การเชื่อมต่อ</dt><dd>Bluetooth 5.3</dd></div><div><dt>ฟังต่อเนื่อง</dt><dd>35 ชั่วโมง</dd></div><div><dt>ไดรเวอร์</dt><dd>40 มม.</dd></div><div><dt>สี</dt><dd>Graphite Black</dd></div></dl>
-      <button class="black" data-action="add" data-id="1">เพิ่มลงตะกร้า　＋</button>
+      <div class="configurator">
+        <div class="finish-head"><span>เลือกผิวสัมผัส</span><b id="finish-name">Graphite Black</b></div>
+        <div class="swatches" role="group" aria-label="เลือกสีหูฟัง Pulse One">
+          <button type="button" data-finish="graphite" aria-label="Graphite Black" aria-pressed="true" style="--sw:#23242a"></button>
+          <button type="button" data-finish="titanium" aria-label="Titanium Silver" aria-pressed="false" style="--sw:#c8cdd6"></button>
+          <button type="button" data-finish="champagne" aria-label="Champagne Gold" aria-pressed="false" style="--sw:#ccb48c"></button>
+          <button type="button" data-finish="cobalt" aria-label="Midnight Cobalt" aria-pressed="false" style="--sw:#385480"></button>
+        </div>
+      </div>
+      <dl>
+        <div><dt>การเชื่อมต่อ</dt><dd>Bluetooth 5.3</dd></div>
+        <div><dt>ฟังต่อเนื่อง</dt><dd>35 ชั่วโมง</dd></div>
+        <div><dt>ไดรเวอร์</dt><dd>40 มม. ไทเทเนียม</dd></div>
+      </dl>
+      <button class="black" data-action="add" data-id="1" data-magnetic>เพิ่มลงตะกร้า　＋</button>
     </div>
     <div class="caption">
       <div class="identity"><b>Pulse One</b><span>Wireless Over-Ear</span></div>
@@ -53,11 +77,21 @@
   </div>
 </section>
 <section id="shop">
-<div class="row"><div><small>THE COLLECTION</small><h2>เลือกหูฟังของคุณ</h2></div>
-<select id="sort" aria-label="เรียงสินค้า"><option value="0">แนะนำ</option><option value="1">ราคาต่ำไปสูง</option><option value="-1">ราคาสูงไปต่ำ</option></select></div>
-<div id="filters"></div><div id="products"></div>
+  <div class="shop-inner">
+    <div class="row shop-head">
+      <div><small class="eyebrow">THE COLLECTION</small><h2>เลือกหูฟังของคุณ</h2></div>
+      <select id="sort" aria-label="เรียงสินค้า"><option value="0">แนะนำ</option><option value="1">ราคาต่ำไปสูง</option><option value="-1">ราคาสูงไปต่ำ</option></select>
+    </div>
+    <div id="filters"></div>
+    <div id="products"></div>
+  </div>
 </section>
 </main>
-<footer>WAVEFORM　/　ร้านค้าตัวอย่าง สินค้าและราคาเป็นข้อมูลจำลอง ไม่มีการเรียกเก็บเงิน <button data-action="guide">วิธีเลือกหูฟัง ↗</button></footer>
-<dialog aria-labelledby="title"><form method="dialog"><button aria-label="ปิด">×</button></form><div id="panel"></div></dialog>
+<footer>
+  <div class="footer-inner">
+    <span>WAVEFORM　/　ร้านค้าตัวอย่าง สินค้าและราคาเป็นข้อมูลจำลอง ไม่มีการเรียกเก็บเงิน</span>
+    <button data-action="guide">วิธีเลือกหูฟัง ↗</button>
+  </div>
+</footer>
+<dialog class="drawer" aria-labelledby="title"><form method="dialog"><button aria-label="ปิด">×</button></form><div id="panel"></div></dialog>
 </body></html>

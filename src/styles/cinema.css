@@ -1,19 +1,17 @@
 html{scroll-padding-top:78px}
-body{width:100%;background:#080808;color:#f5f5f5}
-header{position:sticky;top:0;z-index:5;height:74px;padding:0 4%;background:#080808ed;font-size:14px}
-.brand{letter-spacing:.22em;font-size:16px}
+body{width:100%;background:#080808;color:#f3f1eb}
+header{position:fixed;top:0;left:0;right:0;z-index:10;height:74px;padding:0 4%;background:linear-gradient(180deg,rgba(8,8,8,.78) 0%,rgba(8,8,8,0) 100%);border-bottom:1px solid transparent;font-size:13px;transition:background-color .35s ease,border-color .35s ease}
+header.scrolled{background:rgba(8,8,8,.94);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08)}
+.brand{letter-spacing:.26em;font-size:14px;opacity:.92}
 .brand i{display:none}
-nav{gap:32px}
-nav a:before{content:"";display:inline-block;width:5px;height:5px;border-radius:100%;margin:0 6px 3px 0}
-nav a.active:before{background:white}
-.black,#count{background:white;color:black}
-header .black{padding:8px 15px}
+nav{gap:32px;color:#8e939e}
+nav a{transition:color .2s ease}
+nav a:hover,nav a.active{color:#f3f1eb;opacity:1}
+nav a:before{content:"";display:inline-block;width:4px;height:4px;border-radius:100%;margin:0 7px 3px 0;background:transparent;transition:background-color .2s ease}
+nav a.active:before{background:#f3f1eb}
+header .black{padding:8px 16px;font-size:13px;min-height:36px}
 header .buy{margin-left:auto}
 header nav{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-header [data-action=cart]{color:white;background:none;padding:6px;gap:5px}
-#shop,footer{background:#f4f4f2;color:#171717;padding:6%}
-footer{padding-block:24px}
-dialog{color:#151515}
-dialog .black{color:white;background:#111}
-img[src="images/pulse.webp"]:is(.detail,.photo img){background:#252525;object-fit:contain;padding:16px}
-@media(max-width:850px){header{height:62px;gap:6px}.brand{font-size:13px}#shop{padding-block:42px}}
+header .cart-btn{color:#f3f1eb;background:none;padding:6px;gap:6px;display:inline-flex;align-items:center}
+img[src="images/pulse.webp"]:is(.detail,.photo img){background:radial-gradient(circle at 50% 45%,#22242a,#0d0e11);object-fit:contain;padding:18px}
+@media(max-width:850px){header{height:62px;gap:6px}.brand{font-size:13px}}
